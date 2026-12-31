@@ -33,9 +33,10 @@ const overlay = !args.has("gl-only");
 
 mkdirSync(dir, { recursive: true });
 const server = await serveDev();
-const browser = await launch();
+let browser: Awaited<ReturnType<typeof launch>> | undefined;
 let failed = false;
 try {
+  browser = await launch();
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: dpr });
   const errors: string[] = [];
   page.on("console", (m) => {
@@ -102,7 +103,7 @@ try {
     failed = true;
   }
 } finally {
-  await browser.close();
+  await browser?.close();
   await server.close();
 }
 process.exit(failed ? 1 : 0);

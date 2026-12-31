@@ -19,8 +19,9 @@ const STOPS = [
 
 const failures: string[] = [];
 const server = await serveBuild();
-const browser = await launch();
+let browser: Awaited<ReturnType<typeof launch>> | undefined;
 try {
+  browser = await launch();
   const page = await browser.newPage({ viewport: { width: 960, height: 600 } });
   page.on("console", (m) => {
     if (m.type() === "error") failures.push(`console: ${m.text()}`);
@@ -81,7 +82,7 @@ try {
 } catch (e) {
   failures.push(String(e));
 } finally {
-  await browser.close();
+  await browser?.close();
   await server.close();
 }
 
