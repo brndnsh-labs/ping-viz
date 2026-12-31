@@ -9,7 +9,8 @@ the same question for a prompt to Claude Code. Lives at https://ping-viz.brndn.z
 ```sh
 npm install
 npm run dev        # http://localhost:5173
-npm run verify     # typecheck, biome, vitest, build, headless smoke test
+npm run check      # typecheck, biome, vitest, build (CI runs this)
+npm run verify     # check, then the headless WebGPU smoke test (bin/deploy runs this)
 ```
 
 WebGPU only runs in a secure context: use `localhost` (an SSH tunnel such as
