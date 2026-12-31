@@ -1,5 +1,17 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!package-lock.json", "!**/*.md"] },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
-  "linter": { "rules": { "preset": "recommended", "suspicious": { "noEmptyBlockStatements": "off" } } }
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "style": { "noDescendingSpecificity": "off" },
+      "suspicious": { "noEmptyBlockStatements": "off" }
+    }
+  },
+  "overrides": [
+    { "includes": ["public/favicon.svg"], "linter": { "rules": { "a11y": { "noSvgWithoutTitle": "off" } } } },
+    { "includes": ["index.html"], "linter": { "rules": { "a11y": { "useSemanticElements": "off" } } } }
+  ]
 }
