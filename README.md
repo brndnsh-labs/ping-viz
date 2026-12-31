@@ -67,4 +67,4 @@ screenshotting, which keeps the text cards and labels in the picture.
 ## Hosting
 
 Static files in `dist/`, served from the pelican box by nginx (by Host header) behind the Caddy
-edge, like murmur. `bin/deploy` verifies, builds, rsyncs and checks the live site.
+edge. `bin/deploy` verifies, builds, rsyncs and checks the live site.
