@@ -5,8 +5,9 @@ prompt in Claude Code (Act II). See README.md for the layout and docs/storyboard
 
 - `npm run check` is the gate (typecheck, biome, vitest, build); CI runs it.
 - `npm run verify` is `check` plus the headless WebGPU smoke test, and `bin/deploy` runs it. The
-  smoke test is left out of CI: it renders in software, which takes minutes and can time out on a
-  busy or small machine. It needs Chrome at /usr/bin/google-chrome, or set `CHROME`.
+  smoke test is left out of CI: it renders WebGPU in software and did not pass on the dev box
+  (2026-12, Chrome 159: timeouts, lost-device errors), so it is unproven on a runner. It needs Chrome
+  at /usr/bin/google-chrome, or set `CHROME`.
 - Raw WebGPU + WGSL, no engine. WebGPU baseline only (no optional features): it must run in
   Safari 26 (iPhone 17, M1 Pro / M5 Pro MacBook Pros are the reference devices) and Chrome.
 - The storyboard is the contract between prose and scenes: chapter ids, scenes and card counts must
