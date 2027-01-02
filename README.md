@@ -9,8 +9,8 @@ the same question for a prompt to Claude Code. Lives at https://ping-viz.brndn.z
 ```sh
 npm install
 npm run dev        # http://localhost:5173
-npm run check      # typecheck, biome, vitest, build (CI runs this)
-npm run verify     # check, then the headless WebGPU smoke test (bin/deploy runs this)
+npm run check      # typecheck, biome, vitest, build (CI and bin/deploy run this)
+npm run verify     # check, then the headless WebGPU smoke test
 ```
 
 WebGPU only runs in a secure context: use `localhost` (an SSH tunnel such as
@@ -67,4 +67,4 @@ screenshotting, which keeps the text cards and labels in the picture.
 ## Hosting
 
 Static files in `dist/`, served from the pelican box by nginx (by Host header) behind the Caddy
-edge. `bin/deploy` verifies, builds, rsyncs and checks the live site.
+edge. `bin/deploy` runs `npm run check`, rsyncs and checks the live site.
